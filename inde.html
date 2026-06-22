@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard: Golfinhos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .flashcard-container {
+            background-color: transparent;
+            width: 360px;
+            height: 420px; 
+            perspective: 1000px; 
+        }
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flashcard-container:hover .flashcard {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+            align-items: center;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+            border: 3px solid #ffffff;
+        }
+       .card-front {
+            background: linear-gradient(135deg, #ff7e40, #ff5100);
+            color: white;
+        }
+        .card-back {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        .card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        h2 {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 15px 0 10px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        p.card-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 500;
+            flex-grow: 1; 
+            display: flex;
+            align-items: center;
+        }
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #0369a1;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <div class="flashcard-container">
+            <div class="flashcard">
+                
+                <div class="card-front">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=500&auto=format&fit=crop&q=60" alt="Peixes no oceano">
+                    <h2>❌ Mentira</h2>
+                    <p class="card-text">Os golfinhos são peixes que conseguem respirar embaixo d'água por tempo indeterminado através de brânquias.</p>
+                </div>
+                
+                <div class="card-back">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?w=500&auto=format&fit=crop&q=60" alt="Golfinho saltando na superfície">
+                    <h2>✅ Verdade</h2>
+                    <p class="card-text">Golfinhos são mamíferos aquáticos! Eles possuem pulmões e precisam ir até a superfície para respirar ar pelo espiráculo.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
